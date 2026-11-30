@@ -3,6 +3,9 @@ import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom';
 import { supabase } from './supabaseClient';
 import AuthPage from './pages/AuthPage';
 import Dashboard from './pages/Dashboard';
+import AdminPage from './pages/AdminPage';
+
+const ADMIN_EMAIL = 'morontomornica7@gmail.com';
 
 function LandingWrapper({ session }) {
   return (
@@ -43,6 +46,14 @@ export default function App() {
         <Route path="/" element={<LandingWrapper session={session} />} />
         <Route path="/auth" element={session ? <Navigate to="/dashboard" /> : <AuthPage onLoginSuccess={setSession} />} />
         <Route path="/dashboard" element={session ? <Dashboard session={session} /> : <Navigate to="/auth" />} />
+        <Route
+          path="/admin"
+          element={
+            !session ? <Navigate to="/auth" /> :
+              session.user.email === ADMIN_EMAIL ? <AdminPage session={session} /> :
+                <Navigate to="/dashboard" />
+          }
+        />
       </Routes>
     </BrowserRouter>
   );

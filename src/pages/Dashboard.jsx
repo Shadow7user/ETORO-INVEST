@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
+
+const ADMIN_EMAIL = 'morontomornica7@gmail.com';
 
 export default function Dashboard({ session }) {
   const [investments, setInvestments] = useState([]);
@@ -26,9 +29,16 @@ export default function Dashboard({ session }) {
             <h1 className="text-2xl font-bold">Investor Dashboard</h1>
             <p className="text-sm text-slate-400">{session.user.email}</p>
           </div>
-          <button onClick={() => supabase.auth.signOut()} className="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm cursor-pointer">
-            Sign Out
-          </button>
+          <div className="flex items-center gap-3">
+            {session?.user?.email === ADMIN_EMAIL && (
+              <Link to="/admin" className="px-4 py-2 border border-emerald-700 text-emerald-300 hover:bg-emerald-950 rounded-lg text-sm transition">
+                Admin Panel
+              </Link>
+            )}
+            <button onClick={() => supabase.auth.signOut()} className="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm cursor-pointer">
+              Sign Out
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
