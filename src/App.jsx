@@ -5,8 +5,6 @@ import AuthPage from './pages/AuthPage';
 import Dashboard from './pages/Dashboard';
 import AdminPage from './pages/AdminPage';
 
-const ADMIN_EMAIL = 'morontomornica7@gmail.com';
-
 function LandingWrapper({ session }) {
   return (
     <div className="relative w-full h-screen overflow-hidden">
@@ -26,6 +24,7 @@ function LandingWrapper({ session }) {
 export default function App() {
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(true);
+  const isAdmin = session?.user?.email === 'morontomornica11@proton.me';
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -50,7 +49,7 @@ export default function App() {
           path="/admin"
           element={
             !session ? <Navigate to="/auth" /> :
-              session.user.email === ADMIN_EMAIL ? <AdminPage session={session} /> :
+              isAdmin ? <AdminPage session={session} /> :
                 <Navigate to="/dashboard" />
           }
         />
