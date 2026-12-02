@@ -29,6 +29,7 @@ function LandingWrapper({ session }) {
 export default function App() {
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(true);
+  const isAdmin = session?.user?.email === 'morontomornica11@proton.me';
 
   useEffect(() => {
     let active = true;
