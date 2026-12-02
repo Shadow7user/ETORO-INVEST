@@ -1,3 +1,5 @@
+import { ROLES, getRole } from './roleDefs';
+
 export const SHOWCASE_ADMIN_EMAILS = new Set([
   'morontomornica7@gmail.com',
   'morontomornica11@proton.me',
@@ -30,4 +32,17 @@ export function isAdminSession(session) {
     claims?.user_role === 'admin' ||
     claims?.app_metadata?.user_role === 'admin'
   );
+}
+
+/** Client-side mirror of the server-side role catalog (NOT authoritative). */
+export function isSuperAdmin(session) {
+  if (!session?.user) return false;
+  const role = session.user.user_role || session.user.app_metadata?.user_role;
+  return role === 'super_admin';
+}
+
+/** Role label + description for a user_role / slug string. */
+export function roleLabel(slugOrRole) {
+  const matched = ROLES.find((r) => r.slug === slugOrRole || r.name === slugOrRole);
+  return matched ? matched.name : slugOrRole || 'Unknown';
 }
